@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="360.0" prefWidth="635.0" spacing="20.0" style="-fx-background-color: #FBF6EE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controlador.Controlador">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <children>
+      <Label alignment="TOP_CENTER" prefHeight="25.0" prefWidth="375.0" text="CUERDA &amp; MADERA" textAlignment="CENTER" textFill="#5e231b">
+         <font>
+            <Font name="DOTIMPACT" size="33.0" />
+         </font>
+      </Label>
+      <Label text="Servicio de Lutheria" textFill="#231712">
+         <VBox.margin>
+            <Insets top="-19.0" />
+         </VBox.margin>
+         <font>
+            <Font name="Acidic" size="12.0" />
+         </font>
+      </Label>
+      <BorderPane prefHeight="200.0" prefWidth="200.0" />
+      <TableView prefHeight="150.0" prefWidth="150.0">
+        <columns>
+          <TableColumn prefWidth="79.99999809265137" text="Código" />
+            <TableColumn prefWidth="113.5999755859375" text="Músico" />
+          <TableColumn prefWidth="132.79999542236328" text="Tipo de instrumento" />
+            <TableColumn prefWidth="102.4000244140625" text="Estado  orden" />
+            <TableColumn prefWidth="167.19992065429688" text="Costo estimado del servicio" />
+        </columns>
+      </TableView>
+   </children>
+</VBox>
