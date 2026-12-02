@@ -1,6 +1,6 @@
 package Modelo;
 
-public class BajoElectrico extends Instrumento {
+public class BajoElectrico extends Instrumento implements Garantizable {
     private String circuito;
     private int cantCuerdas;
 
@@ -15,7 +15,7 @@ public class BajoElectrico extends Instrumento {
     }
 
     public void setCircuito(String circuito) {
-       if (circuito.isEmpty()||circuito==null){
+       if (circuito==null||circuito.isEmpty()){
            throw new IllegalArgumentException("El circuito no puede estar vacio");
        }
         this.circuito = circuito;
@@ -30,5 +30,30 @@ public class BajoElectrico extends Instrumento {
             throw new IllegalArgumentException("La cantidad de cuerdas debe estar entre 4 y 6");
         }
         this.cantCuerdas = cantCuerdas;
+    }
+
+    @Override
+    public int calcularDiasGarantia() {
+        int dias= 30;
+        if (cantCuerdas>4){
+            dias+=15;
+        }
+        return dias;
+    }
+
+
+    @Override
+    public String resumenTec() {
+        return "Bajo Electrico\n"+"Cantidad Cuerdas:" + cantCuerdas + "\nTipo Circuito:" + circuito;
+    }
+
+
+    @Override
+    public double calcularCostoEstimado() {
+        double costobajo= 40000;
+        if (cantCuerdas>4){
+            costobajo+=5000;
+        }
+        return costobajo;
     }
 }

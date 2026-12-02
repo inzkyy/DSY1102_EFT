@@ -1,6 +1,6 @@
 package Modelo;
 
-public class InstrumentoAcustico extends Instrumento {
+public class InstrumentoAcustico extends Instrumento implements Garantizable {
     private String madera;
     private boolean cambioCejuela;
 
@@ -30,4 +30,22 @@ public class InstrumentoAcustico extends Instrumento {
     }
 
 
+    @Override
+    public int calcularDiasGarantia() {
+        return 30;
+    }
+
+    @Override
+    public String resumenTec() {
+        return "Instrumento Acustico\n"+"Madera:"+madera+"\nCambio Cejuela:"+cambioCejuela;
+    }
+
+    @Override
+    public double calcularCostoEstimado() {
+        double costo = 30000;
+        if (cambioCejuela) {
+            costo += 5000;
+        }
+        return costo;
+    }
 }

@@ -18,7 +18,7 @@ public abstract class Instrumento {
     }
 
     public void setCodigoOrden(String codigoOrden) {
-       if (codigoOrden.isEmpty()||codigoOrden == null) {
+       if (codigoOrden == null||codigoOrden.isEmpty()) {
            throw new IllegalArgumentException("El codigo de orden no puede estar vacio");
        }
         this.codigoOrden = codigoOrden;
@@ -29,7 +29,7 @@ public abstract class Instrumento {
     }
 
     public void setMarca(String marca) {
-        if (marca.isEmpty()||marca == null) {
+        if (marca == null||marca.isEmpty()) {
             throw new IllegalArgumentException("La Marca no puede estar vacia");
         }
         this.marca = marca;
@@ -40,7 +40,7 @@ public abstract class Instrumento {
     }
 
     public void setModelo(String modelo) {
-        if (modelo.isEmpty()||modelo == null) {
+        if (modelo == null||modelo.isEmpty()) {
             throw new IllegalArgumentException("El Modelo no puede estar vacio");
         }
         this.modelo = modelo;
@@ -56,4 +56,6 @@ public abstract class Instrumento {
        }
         this.anioFabricacion = anioFabricacion;
     }
+
+    public abstract double calcularCostoEstimado();
 }

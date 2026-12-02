@@ -4,6 +4,7 @@ module com.registro.cuerda_y_madera {
 
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
 
     opens com.registro.cuerda_y_madera to javafx.fxml;
     exports com.registro.cuerda_y_madera;

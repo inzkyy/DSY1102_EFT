@@ -1,6 +1,6 @@
 package Modelo;
 
-public class GuitarraElectrica extends Instrumento {
+public class GuitarraElectrica extends Instrumento implements Garantizable{
     private int cantCuerdas;
     private String tipoPuente;
 
@@ -27,9 +27,32 @@ public class GuitarraElectrica extends Instrumento {
     }
 
     public void setTipoPuente(String tipoPuente) {
-        if(tipoPuente.isBlank()||tipoPuente == null){
+        if(tipoPuente == null||tipoPuente.isBlank()){
             throw new IllegalArgumentException("El tipo de puente no puede estar vacio");
         }
         this.tipoPuente = tipoPuente;
+    }
+
+    @Override
+    public int calcularDiasGarantia() {
+        int dias= 30;
+        if(cantCuerdas>6){
+            dias+=20;
+        }
+        return dias;
+    }
+
+    @Override
+    public String resumenTec() {
+        return "Guitarra Electrica\nCantidad Cuerdas: " + cantCuerdas + "\nTipo Puente: " + tipoPuente;
+    }
+
+    @Override
+    public double calcularCostoEstimado() {
+        double costo = 38000;
+        if(cantCuerdas>6){
+            costo += 4000;
+        }
+        return costo;
     }
 }
