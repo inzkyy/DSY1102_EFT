@@ -3,6 +3,8 @@ package Controlador;
 import Modelo.BajoElectrico;
 import Modelo.GuitarraElectrica;
 import Modelo.Instrumento;
+import Persistencia.InstrumentoDAO;
+import Persistencia.InstrumentoDAOIMP;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
@@ -10,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 public class Controlador {
+
+    private  final InstrumentoDAO instrumentoDAO = new InstrumentoDAOIMP();
     /*Atributos generales*/
     @FXML
     private TextField txtCodigo;
