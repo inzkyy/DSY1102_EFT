@@ -6,6 +6,8 @@ public abstract class Instrumento implements Garantizable {
     private String modelo;
     private int anioFabricacion;
     private String nombreMusico;
+    private String rutMusico;
+
 
     public Instrumento(String codigoOrden, String marca, String modelo, int anioFabricacion) {
         this.codigoOrden = codigoOrden;
@@ -78,5 +80,13 @@ public abstract class Instrumento implements Garantizable {
 
     public void setNombreMusico(String nombreMusico) {
         this.nombreMusico = nombreMusico;
+    }
+
+    public String getRutMusico() {
+        return rutMusico;
+    }
+
+    public void setRutMusico(String rutMusico) {
+        this.rutMusico = rutMusico;
     }
 }

@@ -63,6 +63,8 @@ public class Controlador {
     private TableColumn<Instrumento, String> colModelo;
     @FXML
     private TableColumn<Instrumento, String> colCliente;
+    @FXML
+    public TableColumn <Instrumento, String> colRut;
     /*Cosas Generales*/
     @FXML
     private Label error;
@@ -84,6 +86,7 @@ public class Controlador {
         colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreMusico"));
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rutMusico"));
 
         CmbInst.setOnAction(e -> actualizarCamposPorTipo());
         actualizarCamposPorTipo();
@@ -121,7 +124,7 @@ public class Controlador {
                 return;
             }
 
-            int rut = Integer.parseInt(rutTexto);
+            String rut = rutTexto;
             int telefono = Integer.parseInt(telefonoTexto);
             Musico musico = new Musico(rut, nombre, telefono, gmail);
 
@@ -161,25 +164,46 @@ public class Controlador {
 
     public void onEditar(ActionEvent actionEvent) {
         error.setText("");
+
         Instrumento selecEd = tabla.getSelectionModel().getSelectedItem();
+
         if (selecEd == null) {
             error.setText("Seleccione un Instrumento para editar");
             return;
         }
+
         try {
             Instrumento act = crearInstrumento();
-            dao.actualizarInstrumento(act);
+            act.setCodigoOrden(selecEd.getCodigoOrden());
+
+            String rut = txtRut.getText().trim();
+            if (rut.isEmpty()) {
+                rut = selecEd.getRutMusico();
+            }
+            if (rut == null || rut.isBlank()) {
+                error.setText("El RUT del músico no puede estar vacío.");
+                return;
+            }
+            act.setRutMusico(rut);
+
+            dao.actualizarInstrumento(act, txtNombre.getText().trim());
+
             cargarTabla();
             limpiarFormulario();
+
             error.setText("Instrumento actualizado correctamente");
+
         } catch (SQLException e) {
             error.setText(e.getMessage());
+
         } catch (NumberFormatException e) {
-            error.setText(e.getMessage());
+            error.setText("Revisa los campos numéricos.");
+
         } catch (IllegalArgumentException e) {
-            error.setText("Algo ha salido mal con la actualizacion del instrumento");
+            error.setText(e.getMessage());
         }
     }
+
 
     private Instrumento crearInstrumento() {
         String tipo = CmbInst.getValue();
@@ -190,12 +214,22 @@ public class Controlador {
         String marca = txtMarca.getText().trim();
         String modelo = txtModelo.getText().trim();
         String anioTexto = txtAnfab.getText().trim();
+        String rut = txtRut.getText().trim();
+        String tel= txtTelefono.getText().trim();
+
+        if (tel.length()<9|| tel.length()>9) {
+            throw new IllegalArgumentException("El telefono debe ser de 9 digitos");
+        }
+
         if (anioTexto.isEmpty()) {
             throw new IllegalArgumentException("Debes ingresar el año de fabricación.");
         }
         int anio = Integer.parseInt(anioTexto);
         if (anio < 1900 || anio > 2026) {
             throw new IllegalArgumentException("El año de fabricación debe estar entre 1900 y 2026.");
+        }
+        if (rut.length()<9 || rut.length()>10) {
+            throw new IllegalArgumentException("El rut no puede tener menos de 9 caracteres.");
         }
 
         if (tipo.equals("Guitarra Electrica")) {

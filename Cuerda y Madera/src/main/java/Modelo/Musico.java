@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Musico {
-    private int rut;
+    private String rut;
     private String nombre;
     private int telefono;
     private String gmail;
     private List<Instrumento> instrumentos = new ArrayList<>();
 
-    public Musico(int rut, String nombre, int telefono, String gmail) {
+    public Musico(String rut, String nombre, int telefono, String gmail) {
         this.rut = rut;
         this.nombre = nombre;
         this.telefono = telefono;
@@ -30,13 +30,13 @@ public class Musico {
         return instrumentos;
     }
 
-    public int getRut() {
+    public String getRut() {
         return rut;
     }
 
-    public void setRut(int rut) {
-        if (rut > 9 || rut < 9) {
-            throw new IllegalArgumentException("El rut no puede superar los 9 numeros o ser 0");
+    public void setRut(String rut) {
+        if (rut.length() < 9) {
+            throw new IllegalArgumentException("El rut no puede superar los 9 digitos");
         }
         this.rut = rut;
     }
@@ -46,7 +46,7 @@ public class Musico {
     }
 
     public void setNombre(String nombre) {
-        if (nombre.isBlank() || nombre.isEmpty()) {
+        if (nombre==null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
         this.nombre = nombre;

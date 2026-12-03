@@ -12,7 +12,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
         String sql = "INSERT IGNORE INTO MUSICO (rut, nombre, telefono, gmail) VALUES (?, ?, ?, ?)";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement st = conn.prepareStatement(sql)) {
-            st.setInt(1, musico.getRut());
+            st.setString(1, musico.getRut());
             st.setString(2, musico.getNombre());
             st.setInt(3, musico.getTelefono());
             st.setString(4, musico.getGmail());
@@ -21,7 +21,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
     }
 
     @Override
-    public void guardarInstrumento(Instrumento instrumento, int rutMusico) throws SQLException {
+    public void guardarInstrumento(Instrumento instrumento, String rutMusico) throws SQLException {
 
         String sql = "INSERT INTO instrumento (codigo_orden, rut_musico, tipo_instrumento, marca, modelo, anio_fabricacion, costo_estimado, cant_cuerdas, tipo_puente, circuito, madera, cambio_cejuela)" +
                 " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -32,7 +32,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
             int cantidad = 0;
 
             try (PreparedStatement ps = conn.prepareStatement(consulta)) {
-                ps.setInt(1, rutMusico);
+                ps.setString(1, rutMusico);
 
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
@@ -45,7 +45,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
             }
 
             st.setString(1, instrumento.getCodigoOrden());
-            st.setInt(2, rutMusico);
+            st.setString(2, rutMusico);
             st.setString(4, instrumento.getMarca());
             st.setString(5, instrumento.getModelo());
             st.setInt(6, instrumento.getAnioFabricacion());
@@ -89,12 +89,11 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
 
         String sql = "SELECT * FROM instrumento";
         String sqlMusico = "SELECT nombre FROM MUSICO WHERE rut = ?";
-
         try (
                 Connection cn = ConexionBD.getConnection();
                 Statement st = cn.createStatement();
                 ResultSet rs = st.executeQuery(sql);
-                PreparedStatement psMusico = cn.prepareStatement(sqlMusico)
+                PreparedStatement psMusico = cn.prepareStatement(sqlMusico);
         ) {
 
             while (rs.next()) {
@@ -105,9 +104,9 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
                 int anio = rs.getInt("anio_fabricacion");
                 String tipo = rs.getString("tipo_instrumento");
 
-                int rutMusico = rs.getInt("rut_musico");
+                String rutMusico = rs.getString("rut_musico");
 
-                psMusico.setInt(1, rutMusico);
+                psMusico.setString(1, rutMusico);
 
                 String nombreMusico = null;
 
@@ -128,6 +127,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
                     );
 
                     ge1.setNombreMusico(nombreMusico);
+                    ge1.setRutMusico(rutMusico);
                     instrumentos.add(ge1);
 
                 } else if (tipo.equals("Bajo Electrico")) {
@@ -141,6 +141,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
                     );
 
                     be1.setNombreMusico(nombreMusico);
+                    be1.setRutMusico(rutMusico);
                     instrumentos.add(be1);
 
                 } else if (tipo.equals("Instrumento Acustico")) {
@@ -154,6 +155,7 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
                     );
 
                     ia1.setNombreMusico(nombreMusico);
+                    ia1.setRutMusico(rutMusico);
                     instrumentos.add(ia1);
                 }
             }
@@ -178,43 +180,71 @@ public class InstrumentoDAOIMP implements InstrumentoDAO {
     }
 
     @Override
-    public void actualizarInstrumento(Instrumento instrumento) throws SQLException {
+    public void actualizarInstrumento(Instrumento instrumento, String nombre) throws SQLException {
+        Musico musico = new Musico(null, nombre, 0, "");
+        musico.setNombre(nombre);
+
+        String sqlMusico = "UPDATE MUSICO SET nombre = ? WHERE rut = ?";
         String sql = "UPDATE instrumento SET " +
-                "marca = ?, modelo = ?, anio_fabricacion = ?, costo_estimado = ?, " +
-                "cant_cuerdas = ?, tipo_puente = ?, circuito = ?, madera = ?, cambio_cejuela = ? " +
+                "tipo_instrumento = ?, marca = ?, modelo = ?, anio_fabricacion = ?, costo_estimado = ?, " +
+                "cant_cuerdas = ?, tipo_puente = ?, circuito = ?, madera = ?, cambio_cejuela = ?, rut_musico = ? " +
                 "WHERE codigo_orden = ?";
 
-        try(Connection cn= ConexionBD.getConnection();
-        PreparedStatement st = cn.prepareStatement(sql);){
-            st.setString(1, instrumento.getMarca());
-            st.setString(2, instrumento.getModelo());
-            st.setInt(3, instrumento.getAnioFabricacion());
-            st.setDouble(4,instrumento.calcularCostoEstimado());
+        try (Connection cn = ConexionBD.getConnection()) {
 
-            if (instrumento instanceof GuitarraElectrica) {
-                GuitarraElectrica g = (GuitarraElectrica) instrumento;
-                st.setInt(5,g.getCantCuerdas());
-                st.setString(6,g.getTipoPuente());
-                st.setString(7,null);
-                st.setString(8,null);
-                st.setBoolean(9,false);
-            }else if (instrumento instanceof BajoElectrico) {
-                BajoElectrico b = (BajoElectrico) instrumento;
-                st.setInt(5,b.getCantCuerdas());
-                st.setString(6,null);
-                st.setString(7,b.getCircuito());
-                st.setString(8,null);
-                st.setBoolean(9,false);
-            }else if (instrumento instanceof InstrumentoAcustico) {
-                InstrumentoAcustico i = (InstrumentoAcustico) instrumento;
-                st.setInt(5,0);
-                st.setString(6,null);
-                st.setString(7,null);
-                st.setString(8,i.getMadera());
-                st.setBoolean(9,i.isCambioCejuela());
+            if (instrumento.getRutMusico() != null && !instrumento.getRutMusico().isBlank()
+                    && nombre != null && !nombre.isBlank()) {
+                try (PreparedStatement psMusico = cn.prepareStatement(sqlMusico)) {
+                    psMusico.setString(1, musico.getNombre().trim());
+                    psMusico.setString(2, instrumento.getRutMusico().trim());
+                    psMusico.executeUpdate();
+                }
             }
-            st.setString(10, instrumento.getCodigoOrden());
-            st.executeUpdate();
+
+            try (PreparedStatement st = cn.prepareStatement(sql)) {
+                st.setString(2, instrumento.getMarca());
+                st.setString(3, instrumento.getModelo());
+                st.setInt(4, instrumento.getAnioFabricacion());
+                st.setDouble(5, instrumento.calcularCostoEstimado());
+
+                if (instrumento instanceof GuitarraElectrica) {
+                    GuitarraElectrica g = (GuitarraElectrica) instrumento;
+                    st.setInt(6, g.getCantCuerdas());
+                    st.setString(7, g.getTipoPuente());
+                    st.setString(8, null);
+                    st.setString(9, null);
+                    st.setBoolean(10, false);
+                    st.setString(11, g.getRutMusico());
+                } else if (instrumento instanceof BajoElectrico) {
+                    BajoElectrico b = (BajoElectrico) instrumento;
+                    st.setInt(6, b.getCantCuerdas());
+                    st.setString(7, null);
+                    st.setString(8, b.getCircuito());
+                    st.setString(9, null);
+                    st.setBoolean(10, false);
+                    st.setString(11, b.getRutMusico());
+                } else if (instrumento instanceof InstrumentoAcustico) {
+                    InstrumentoAcustico i = (InstrumentoAcustico) instrumento;
+                    st.setInt(6, 0);
+                    st.setString(7, null);
+                    st.setString(8, null);
+                    st.setString(9, i.getMadera());
+                    st.setBoolean(10, i.isCambioCejuela());
+                    st.setString(11, i.getRutMusico());
+                }
+
+                st.setString(12, instrumento.getCodigoOrden());
+
+                if (instrumento instanceof GuitarraElectrica) {
+                    st.setString(1, "Guitarra Electrica");
+                } else if (instrumento instanceof BajoElectrico) {
+                    st.setString(1, "Bajo Electrico");
+                } else {
+                    st.setString(1, "Instrumento Acustico");
+                }
+
+                st.executeUpdate();
+            }
         }
     }
 }
