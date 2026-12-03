@@ -134,7 +134,6 @@ public class Controlador {
 
             Instrumento ins = crearInstrumento();
             txtResumen.setText(ins.resumenTec());
-            musico.agregarInstrumento(ins);
 
             dao.guardarMusico(musico);
             dao.guardarInstrumento(ins, musico.getRut());
