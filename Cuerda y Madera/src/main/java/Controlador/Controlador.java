@@ -119,6 +119,10 @@ public class Controlador {
             String gmail = txtGmail.getText().trim();
             String nombre = txtNombre.getText().trim();
 
+            if (nombre.length() == 0||nombre.isEmpty()) {
+                throw new IllegalArgumentException("El nombre no puede estar vacio");
+            }
+
             if (rutTexto.isEmpty() || telefonoTexto.isEmpty()) {
                 error.setText("Debes ingresar RUT y teléfono.");
                 return;
@@ -216,6 +220,17 @@ public class Controlador {
         String anioTexto = txtAnfab.getText().trim();
         String rut = txtRut.getText().trim();
         String tel= txtTelefono.getText().trim();
+
+        if (codigo.isEmpty()|| codigo.length()==0|| codigo.length()>10) {
+            throw new IllegalArgumentException("El codigo no puede estar vacio, ni superar los 10 caracteres.");
+        }
+        if (marca.isEmpty()||marca.length()==0) {
+            throw new IllegalArgumentException("La marca no puede estar vacia");
+        }
+
+        if (modelo.isEmpty()||modelo.length()==0) {
+            throw new IllegalArgumentException("El modelo no puede estar vacio");
+        }
 
         if (tel.length()<9|| tel.length()>9) {
             throw new IllegalArgumentException("El telefono debe ser de 9 digitos");
