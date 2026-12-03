@@ -1,16 +1,33 @@
 package Modelo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Musico {
     private int rut;
     private String nombre;
     private int telefono;
     private String gmail;
+    private List<Instrumento> instrumentos = new ArrayList<>();
 
     public Musico(int rut, String nombre, int telefono, String gmail) {
         this.rut = rut;
         this.nombre = nombre;
         this.telefono = telefono;
         this.gmail = gmail;
+    }
+    public void agregarInstrumento(Instrumento instrumento) {
+        if (instrumento == null) {
+            throw new IllegalArgumentException("El instrumento no puede ser nulo.");
+        }
+        if (instrumentos.size() >= 4) {
+            throw new IllegalArgumentException("El músico ya alcanzó el límite de 4 instrumentos.");
+        }
+        instrumentos.add(instrumento);
+    }
+
+    public List<Instrumento> getInstrumentos() {
+        return getInstrumentos();
     }
 
     public int getRut() {
