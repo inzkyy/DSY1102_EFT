@@ -27,7 +27,7 @@ public class Musico {
     }
 
     public List<Instrumento> getInstrumentos() {
-        return getInstrumentos();
+        return instrumentos;
     }
 
     public int getRut() {

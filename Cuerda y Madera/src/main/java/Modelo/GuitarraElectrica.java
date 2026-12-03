@@ -44,7 +44,7 @@ public class GuitarraElectrica extends Instrumento implements Garantizable{
 
     @Override
     public String resumenTec() {
-        return "Guitarra Electrica\nCantidad Cuerdas: " + cantCuerdas + "\nTipo Puente: " + tipoPuente;
+        return "Guitarra Electrica:Cantidad Cuerdas: " + getCantCuerdas() + " Tipo Puente: " + getTipoPuente()+" Dias Garantia: " + calcularDiasGarantia()+" Costo Estimado: "+calcularCostoEstimado();
     }
 
     @Override

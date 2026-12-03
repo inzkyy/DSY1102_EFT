@@ -1,10 +1,11 @@
 package Modelo;
 
-public abstract class Instrumento {
+public abstract class Instrumento implements Garantizable {
     private String codigoOrden;
     private String marca;
     private String modelo;
     private int anioFabricacion;
+    private String nombreMusico;
 
     public Instrumento(String codigoOrden, String marca, String modelo, int anioFabricacion) {
         this.codigoOrden = codigoOrden;
@@ -51,11 +52,31 @@ public abstract class Instrumento {
     }
 
     public void setAnioFabricacion(int anioFabricacion) {
-       if (anioFabricacion < 1900|| anioFabricacion > 2026) {
-           throw new IllegalArgumentException("Ingrese un año de fabricacion entre 1900 y 2026");
-       }
+        if (anioFabricacion < 1900 || anioFabricacion > 2026) {
+            throw new IllegalArgumentException("El año de fabricación debe estar entre 1900 y 2026.");
+        }
         this.anioFabricacion = anioFabricacion;
     }
 
     public abstract double calcularCostoEstimado();
+
+    public abstract String resumenTec();
+    public String getTipo() {
+        if (this instanceof GuitarraElectrica) {
+            return "Guitarra Eléctrica";
+        } else if (this instanceof BajoElectrico) {
+            return "Bajo Eléctrico";
+        } else if (this instanceof InstrumentoAcustico) {
+            return "Instrumento Acústico";
+        }
+        return "Desconocido";
+
+    }
+    public String getNombreMusico() {
+        return nombreMusico;
+    }
+
+    public void setNombreMusico(String nombreMusico) {
+        this.nombreMusico = nombreMusico;
+    }
 }

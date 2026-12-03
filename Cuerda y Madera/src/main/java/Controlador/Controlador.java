@@ -3,8 +3,6 @@ package Controlador;
 import Modelo.*;
 import Persistencia.InstrumentoDAO;
 import Persistencia.InstrumentoDAOIMP;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,8 +14,10 @@ import java.sql.SQLException;
 
 public class Controlador {
 
-    private  final InstrumentoDAO dao = new InstrumentoDAOIMP();
+    private final InstrumentoDAO dao = new InstrumentoDAOIMP();
     private final ObservableList<Instrumento> instrumentos = FXCollections.observableArrayList();
+    @FXML
+    public Label txtResumen;
     /*Musico*/
     @FXML
     private TextField txtNombre;
@@ -50,7 +50,7 @@ public class Controlador {
     private TextField txtMadera;
     @FXML
     private CheckBox chkCambioCej;
-  /*Tabla*/
+    /*Tabla*/
     @FXML
     private TableView<Instrumento> tabla;
     @FXML
@@ -63,9 +63,6 @@ public class Controlador {
     private TableColumn<Instrumento, String> colModelo;
     @FXML
     private TableColumn<Instrumento, String> colCliente;
-    @FXML
-    private TableColumn<Instrumento, String> colEstado;
-
     /*Cosas Generales*/
     @FXML
     private Label error;
@@ -75,18 +72,18 @@ public class Controlador {
     private ComboBox<String> CmbTipPuen;
     @FXML
     private ComboBox<String> CmbTipCirc;
+
     @FXML
     public void initialize() {
         CmbInst.getItems().addAll("Guitarra Electrica", "Bajo Electrico", "Instrumento Acustico");
         CmbTipPuen.getItems().addAll("Fijo", "Flotante", "Tremolo");
         CmbTipCirc.getItems().addAll("Activo", "Pasivo");
 
-        colCod.setCellValueFactory(new PropertyValueFactory<>("Codigo Orden"));
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("Estado"));
-        colMarca.setCellValueFactory(new PropertyValueFactory<>("Marca"));
-        colModelo.setCellValueFactory(new PropertyValueFactory<>("Modelo"));
-        colTipo.setCellValueFactory(new PropertyValueFactory<>("Tipo"));
-        colCliente.setCellValueFactory(new PropertyValueFactory<>("Musico"));
+        colCod.setCellValueFactory(new PropertyValueFactory<>("codigoOrden"));
+        colMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
+        colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreMusico"));
 
         CmbInst.setOnAction(e -> actualizarCamposPorTipo());
         actualizarCamposPorTipo();
@@ -113,69 +110,76 @@ public class Controlador {
     }
 
     public void onRegistrar(ActionEvent actionEvent) {
-    try{
-        int rut = Integer.parseInt(txtRut.getText());
-        int telefono = Integer.parseInt(txtTelefono.getText());
-        String gmail = txtGmail.getText();
-        String nombre = txtNombre.getText();
-        Musico musico= new Musico(rut,nombre,telefono,gmail);
+        try {
+            String rutTexto = txtRut.getText().trim();
+            String telefonoTexto = txtTelefono.getText().trim();
+            String gmail = txtGmail.getText().trim();
+            String nombre = txtNombre.getText().trim();
 
-        Instrumento ins= crearInstrumento();
-        musico.agregarInstrumento(ins);
+            if (rutTexto.isEmpty() || telefonoTexto.isEmpty()) {
+                error.setText("Debes ingresar RUT y teléfono.");
+                return;
+            }
 
-        dao.guardarMusico(musico);
-        dao.guardarInstrumento(ins,musico.getRut());
-        cargarTabla();
-        limpiarFormulario();
-        error.setText("Instrumento agregado correctamente");
-    }catch (NumberFormatException e){
-        error.setText(e.getMessage());
-    }
-    catch(IllegalArgumentException e){
-        error.setText(e.getMessage());
-    }catch (SQLException e){
-        error.setText(e.getMessage());
-    }
+            int rut = Integer.parseInt(rutTexto);
+            int telefono = Integer.parseInt(telefonoTexto);
+            Musico musico = new Musico(rut, nombre, telefono, gmail);
+
+            Instrumento ins = crearInstrumento();
+            txtResumen.setText(ins.resumenTec());
+            musico.agregarInstrumento(ins);
+
+            dao.guardarMusico(musico);
+            dao.guardarInstrumento(ins, musico.getRut());
+            cargarTabla();
+            limpiarFormulario();
+            error.setText("Instrumento agregado correctamente");
+        } catch (NumberFormatException e) {
+            error.setText("Ingresa números válidos en los campos numéricos.");
+        } catch (IllegalArgumentException e) {
+            error.setText(e.getMessage());
+        } catch (SQLException e) {
+            error.setText(e.getMessage());
+        }
     }
 
     public void onEliminar(ActionEvent actionEvent) {
-    error.setText("");
-    Instrumento selec=tabla.getSelectionModel().getSelectedItem();
-    if(selec==null){
-        error.setText("Seleccione un Instrumento para eliminar");
-        return;
-    }
-        try{
+        error.setText("");
+        Instrumento selec = tabla.getSelectionModel().getSelectedItem();
+        if (selec == null) {
+            error.setText("Seleccione un Instrumento para eliminar");
+            return;
+        }
+        try {
             dao.eliminarInstrumento(selec.getCodigoOrden());
             cargarTabla();
             error.setText("Instrumento eliminado con exito");
-        }catch(SQLException e){
+        } catch (SQLException e) {
             error.setText(e.getMessage());
         }
     }
 
     public void onEditar(ActionEvent actionEvent) {
-    error.setText("");
-    Instrumento selecEd=tabla.getSelectionModel().getSelectedItem();
-    if(selecEd==null){
-        error.setText("Seleccione un Instrumento para editar");
-        return;
+        error.setText("");
+        Instrumento selecEd = tabla.getSelectionModel().getSelectedItem();
+        if (selecEd == null) {
+            error.setText("Seleccione un Instrumento para editar");
+            return;
+        }
+        try {
+            Instrumento act = crearInstrumento();
+            dao.actualizarInstrumento(act);
+            cargarTabla();
+            limpiarFormulario();
+            error.setText("Instrumento actualizado correctamente");
+        } catch (SQLException e) {
+            error.setText(e.getMessage());
+        } catch (NumberFormatException e) {
+            error.setText(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            error.setText("Algo ha salido mal con la actualizacion del instrumento");
+        }
     }
-    try {
-        Instrumento act= crearInstrumento();
-        dao.actualizarInstrumento(act);
-        cargarTabla();
-        limpiarFormulario();
-        error.setText("Instrumento actualizado correctamente");
-    }catch(SQLException e){
-        error.setText(e.getMessage());
-    }catch (NumberFormatException e){
-        error.setText(e.getMessage());
-    }catch (IllegalArgumentException e){
-        error.setText("Algo ha salido mal con la actualizacion del instrumento");
-    }
-    }
-
 
     private Instrumento crearInstrumento() {
         String tipo = CmbInst.getValue();
@@ -185,30 +189,52 @@ public class Controlador {
         String codigo = txtCodigo.getText().trim();
         String marca = txtMarca.getText().trim();
         String modelo = txtModelo.getText().trim();
-        int anio = Integer.parseInt(txtAnfab.getText().trim());
+        String anioTexto = txtAnfab.getText().trim();
+        if (anioTexto.isEmpty()) {
+            throw new IllegalArgumentException("Debes ingresar el año de fabricación.");
+        }
+        int anio = Integer.parseInt(anioTexto);
+        if (anio < 1900 || anio > 2026) {
+            throw new IllegalArgumentException("El año de fabricación debe estar entre 1900 y 2026.");
+        }
 
         if (tipo.equals("Guitarra Electrica")) {
-            int cuerdas = Integer.parseInt(txtCatncug.getText().trim());
+            String cuerdasTexto = txtCatncug.getText().trim();
+            if (cuerdasTexto.isEmpty()) {
+                throw new IllegalArgumentException("Debes ingresar la cantidad de cuerdas.");
+            }
+            int cuerdas = Integer.parseInt(cuerdasTexto);
             String puente = CmbTipPuen.getValue();
             if (puente == null) {
                 throw new IllegalArgumentException("Selecciona el tipo de puente.");
             }
             return new GuitarraElectrica(codigo, marca, modelo, anio, cuerdas, puente);
         } else if (tipo.equals("Bajo Electrico")) {
-            int cuerdas = Integer.parseInt(txtCatncub.getText().trim());
+            String cuerdasTexto = txtCatncub.getText().trim();
+            if (cuerdasTexto.isEmpty()) {
+                throw new IllegalArgumentException("Debes ingresar la cantidad de cuerdas.");
+            }
+            int cuerdas = Integer.parseInt(cuerdasTexto);
             String circuito = CmbTipCirc.getValue();
             if (circuito == null) {
                 throw new IllegalArgumentException("Selecciona el tipo de circuito.");
             }
             return new BajoElectrico(codigo, marca, modelo, anio, circuito, cuerdas);
-        } else {
+        }else {
             String madera = txtMadera.getText().trim();
+            if (madera.isEmpty()) {
+                throw new IllegalArgumentException("Debes ingresar el tipo de madera.");
+            }
             boolean cambioCejuela = chkCambioCej.isSelected();
             return new InstrumentoAcustico(codigo, marca, modelo, anio, madera, cambioCejuela);
         }
     }
     private void limpiarFormulario() {
         CmbInst.setValue(null);
+        txtNombre.clear();
+        txtGmail.clear();
+        txtTelefono.clear();
+        txtRut.clear();
         txtCodigo.clear();
         txtMarca.clear();
         txtModelo.clear();
@@ -224,8 +250,9 @@ public class Controlador {
     private void cargarTabla() {
         try {
             instrumentos.setAll(dao.listarTodos());
+            tabla.setItems(instrumentos);
         } catch (SQLException e) {
-            error.setText("Error al cargar datos: " + e.getMessage());
+            error.setText("Error al cargar tabla: " + e.getMessage());
         }
     }
 }

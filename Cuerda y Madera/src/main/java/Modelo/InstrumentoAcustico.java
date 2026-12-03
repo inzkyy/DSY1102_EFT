@@ -15,8 +15,8 @@ public class InstrumentoAcustico extends Instrumento implements Garantizable {
     }
 
     public void setMadera(String madera) {
-        if (madera == null||madera.isBlank()) {
-            throw new IllegalArgumentException("La madera no puede estar vacia");
+        if (madera == null || madera.trim().isEmpty()) {
+            throw new IllegalArgumentException("Debes ingresar el tipo de madera.");
         }
         this.madera = madera;
     }
@@ -37,7 +37,7 @@ public class InstrumentoAcustico extends Instrumento implements Garantizable {
 
     @Override
     public String resumenTec() {
-        return "Instrumento Acustico\n"+"Madera:"+madera+"\nCambio Cejuela:"+cambioCejuela;
+        return "Instrumento Acustico: "+"Madera: "+getMadera()+" Cambio Cejuela:"+ isCambioCejuela()+" Dias Garantia: " + calcularDiasGarantia()+" Costo Estimado: "+calcularCostoEstimado();
     }
 
     @Override

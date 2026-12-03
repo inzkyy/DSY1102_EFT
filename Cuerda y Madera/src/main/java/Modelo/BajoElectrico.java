@@ -44,7 +44,7 @@ public class BajoElectrico extends Instrumento implements Garantizable {
 
     @Override
     public String resumenTec() {
-        return "Bajo Electrico\n"+"Cantidad Cuerdas:" + cantCuerdas + "\nTipo Circuito:" + circuito;
+        return "Bajo Electrico:"+"Cantidad Cuerdas: " + getCantCuerdas() + " Tipo Circuito: " + getCircuito()+" Dias Garantia: " + calcularDiasGarantia()+" Costo Estimado: "+calcularCostoEstimado();
     }
 
 

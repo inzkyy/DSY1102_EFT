@@ -47,7 +47,7 @@
                      </rowConstraints>
                      <children>
                         <Label text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtRut" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtRut" promptText="Use 0 si es K" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                         <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                         <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Teléfono" GridPane.columnIndex="0" GridPane.rowIndex="2" />
@@ -142,6 +142,9 @@
                            <font>
                               <Font name="System Bold" size="17.0" />
                            </font>
+                           <HBox.margin>
+                              <Insets top="-10.0" />
+                           </HBox.margin>
                         </Button>
                      </children>
                   </HBox>
@@ -151,18 +154,18 @@
                <children>
                   <TableView fx:id="tabla" prefHeight="335.0" prefWidth="892.0" VBox.vgrow="ALWAYS">
                      <columns>
-                        <TableColumn fx:id="colCod" prefWidth="136.0" text="Codigo Orden" />
-                        <TableColumn fx:id="colTipo" prefWidth="153.59994506835938" text="Tipo" />
-                        <TableColumn fx:id="colMarca" minWidth="8.0" prefWidth="124.79998779296875" text="Marca" />
-                        <TableColumn fx:id="colModelo" prefWidth="151.20001220703125" text="Modelo" />
-                        <TableColumn fx:id="colCliente" prefWidth="143.20001220703125" text="Musico" />
-                        <TableColumn fx:id="colEstado" prefWidth="184.79998779296875" text="Estado del servicio" />
+                        <TableColumn fx:id="colCod" prefWidth="149.86672973632812" text="Codigo Orden" />
+                        <TableColumn fx:id="colTipo" prefWidth="155.73333740234375" text="Tipo" />
+                        <TableColumn fx:id="colMarca" minWidth="8.0" prefWidth="237.066650390625" text="Marca" />
+                        <TableColumn fx:id="colModelo" prefWidth="175.73333740234375" text="Modelo" />
+                        <TableColumn fx:id="colCliente" prefWidth="175.46673583984375" text="Musico" />
                      </columns>
                   </TableView>
                   <HBox spacing="8">
                      <children>
                         <Button onAction="#onEditar" text="Editar" />
                         <Button onAction="#onEliminar" text="Eliminar" />
+                        <Label fx:id="txtResumen" prefHeight="19.0" prefWidth="678.0" />
                      </children>
                   </HBox>
                </children>
